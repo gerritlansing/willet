@@ -240,7 +240,8 @@ func TestCanceledStartLeavesNothing(t *testing.T) {
 		time.Sleep(500 * time.Millisecond)
 		if h, gerr := msb.GetSandbox(context.Background(), name); !msb.IsKind(gerr, msb.ErrSandboxNotFound) {
 			if gerr == nil {
-				t.Fatalf("delay %s: canceled start left sandbox %s (%s)", delay*time.Millisecond, name, h.Status())
+				status, _ := h.Status(context.Background())
+				t.Fatalf("delay %s: canceled start left sandbox %s (%s)", delay*time.Millisecond, name, status)
 			}
 			t.Fatalf("delay %s: lookup failed, so absence is unproven: %v", delay*time.Millisecond, gerr)
 		}

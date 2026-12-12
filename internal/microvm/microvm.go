@@ -162,7 +162,8 @@ func (p *Provisioner) CleanupOrphans(ctx context.Context) error {
 			return fmt.Errorf("list sandboxes: %w", err)
 		}
 		for _, h := range page.Sandboxes {
-			p.logger.Info("Destroying orphaned runner VM", slog.String("name", h.Name()), slog.String("status", string(h.Status())))
+			status, _ := h.Status(ctx)
+			p.logger.Info("Destroying orphaned runner VM", slog.String("name", h.Name()), slog.String("status", string(status)))
 			if err := h.Destroy(ctx, msb.WithDestroyForce()); err != nil && !msb.IsKind(err, msb.ErrSandboxNotFound) {
 				errs = append(errs, fmt.Errorf("destroy %s: %w", h.Name(), err))
 			}
