@@ -74,7 +74,7 @@ func TestAlignRuntime(t *testing.T) {
 func TestMsbVersion(t *testing.T) {
 	cases := map[string]string{
 		"msb 0.8.5\n": "0.8.5",
-		"msb\n":        "",
+		"msb\n":       "",
 		"0.8.5\n":     "",
 	}
 	for out, want := range cases {
