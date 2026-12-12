@@ -142,7 +142,7 @@ func (p *Provisioner) removePartial(ctx context.Context, name string) error {
 		if err != nil {
 			return fmt.Errorf("look up partly created sandbox %s: %w", name, err)
 		}
-		if cfg, err := h.Config(); err != nil || cfg.Labels[LabelOwner] != p.cfg.OwnerID {
+		if cfg, err := h.Config(ctx); err != nil || cfg.Spec.Labels[LabelOwner] != p.cfg.OwnerID {
 			return nil // not ours to remove
 		}
 		return destroySandbox(ctx, handleSandbox{h})
@@ -151,7 +151,7 @@ func (p *Provisioner) removePartial(ctx context.Context, name string) error {
 
 // handleSandbox lets a sandbox known only by its handle go through the same
 // teardown as a connected one.
-type handleSandbox struct{ h *msb.SandboxHandle }
+type handleSandbox struct{ h *msb.Sandbox }
 
 func (s handleSandbox) Destroy(ctx context.Context, opts ...msb.DestroyOption) error {
 	return s.h.Destroy(ctx, opts...)

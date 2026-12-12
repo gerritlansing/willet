@@ -181,7 +181,8 @@ func TestCreateTimeoutKeepsOwnership(t *testing.T) {
 	time.Sleep(time.Second)
 	if h, gerr := msb.GetSandbox(context.Background(), name); !msb.IsKind(gerr, msb.ErrSandboxNotFound) {
 		if gerr == nil {
-			t.Fatalf("untracked sandbox remains after the creation limit: %s (%s)", name, h.Status())
+			status, _ := h.Status(context.Background())
+			t.Fatalf("untracked sandbox remains after the creation limit: %s (%s)", name, status)
 		}
 		t.Fatalf("lookup failed, so absence is unproven: %v", gerr)
 	}
